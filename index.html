@@ -215,37 +215,43 @@
                 required
             />
         </div>
+<!-- Hackathons -->
+<div class="input-group">
+    <label>
+        Number of Hackathons Participated
+    </label>
 
-        <!-- Hackathons -->
-        <div class="input-group">
-            <label>
-                Number of Hackathons Participated
-            </label>
-            <input
-                type="number"
-                id="hackathonCount"
-                name="hackathonCount"
-                min="0"
-                placeholder="e.g. 5"
-            />
-        </div>
+    <small>
+        Include college, national, or online hackathons you have participated in.
+    </small>
 
-        <!-- Projects -->
-        <div class="input-group">
-            <label>
-                Number of Projects Completed
-            </label>
-            <input
-                type="number"
-                id="projectCount"
-                name="projectCount"
-                min="0"
-                placeholder="e.g. 12"
-            />
-        </div>
+    <input
+        type="number"
+        id="hackathonCount"
+        name="hackathonCount"
+        min="0"
+        placeholder="Enter the total number of hackathons you have participated in (e.g., 5)"
+    />
+</div>
 
-    </div>
+<!-- Projects -->
+<div class="input-group">
+    <label>
+        Number of Projects Completed
+    </label>
 
+    <small>
+        Count academic, personal, freelance, or open-source projects you have successfully completed.
+    </small>
+
+    <input
+        type="number"
+        id="projectCount"
+        name="projectCount"
+        min="0"
+        placeholder="Enter the total number of completed projects (e.g., 12)"
+    />
+</div>
 </div>
 <!-- =====================================================
      SECTION 3 — LEADERSHIP EXPERIENCE
@@ -410,10 +416,13 @@
                 How would you mentor first-time participants?
                 <span>*</span>
             </label>
+            <small>
+                Explain how you would guide, motivate, and support beginners throughout the event.
+            </small>
             <textarea
                 id="mentorBeginners"
                 name="mentorBeginners"
-                placeholder="Explain how you would guide and support first-time participants..."
+                placeholder="Describe your mentoring approach, onboarding strategy, and how you would help first-time participants succeed. (100–250 words)"
                 required
             ></textarea>
         </div>
@@ -424,10 +433,13 @@
                 If two teammates have a serious conflict, how would you resolve it?
                 <span>*</span>
             </label>
+            <small>
+                Share your conflict resolution and team management strategy.
+            </small>
             <textarea
                 id="conflictResolution"
                 name="conflictResolution"
-                placeholder="Describe your conflict resolution strategy..."
+                placeholder="Explain how you would listen to both sides, resolve disagreements, and maintain a collaborative team environment. (100–250 words)"
                 required
             ></textarea>
         </div>
@@ -438,10 +450,13 @@
                 How would you motivate your team during high-pressure situations?
                 <span>*</span>
             </label>
+            <small>
+                Describe your approach to maintaining morale and productivity under pressure.
+            </small>
             <textarea
                 id="teamMotivation"
                 name="teamMotivation"
-                placeholder="Explain your approach to keeping the team motivated..."
+                placeholder="Describe how you would encourage, inspire, and keep your team focused during tight deadlines or unexpected challenges. (100–250 words)"
                 required
             ></textarea>
         </div>
@@ -452,10 +467,13 @@
                 What would you do if one team member is not contributing?
                 <span>*</span>
             </label>
+            <small>
+                Explain how you would identify the issue and encourage participation.
+            </small>
             <textarea
                 id="inactiveMember"
                 name="inactiveMember"
-                placeholder="Describe how you would handle this situation..."
+                placeholder="Describe how you would communicate with the team member, understand the issue, and help them become actively involved. (100–250 words)"
                 required
             ></textarea>
         </div>
@@ -466,10 +484,13 @@
                 Describe your communication style while leading a team.
                 <span>*</span>
             </label>
+            <small>
+                Tell us how you communicate, delegate tasks, and provide feedback.
+            </small>
             <textarea
                 id="communicationStyle"
                 name="communicationStyle"
-                placeholder="Describe your leadership communication style..."
+                placeholder="Explain your communication approach, leadership style, and methods for keeping everyone informed and engaged. (80–200 words)"
                 required
             ></textarea>
         </div>
@@ -480,10 +501,13 @@
                 What strategies would you use to keep your team organized during the event?
                 <span>*</span>
             </label>
+            <small>
+                Describe your planning and task management process.
+            </small>
             <textarea
                 id="organizationStrategy"
                 name="organizationStrategy"
-                placeholder="Explain your planning and coordination strategy..."
+                placeholder="Explain how you would assign tasks, track progress, manage deadlines, and ensure smooth collaboration. (100–250 words)"
                 required
             ></textarea>
         </div>
@@ -494,10 +518,13 @@
                 How would you encourage innovation and creativity among participants?
                 <span>*</span>
             </label>
+            <small>
+                Share your ideas for inspiring creativity and problem-solving.
+            </small>
             <textarea
                 id="innovationStrategy"
                 name="innovationStrategy"
-                placeholder="Share your ideas for encouraging creativity and innovation..."
+                placeholder="Describe how you would create an environment that encourages innovative thinking, collaboration, and creative solutions. (100–250 words)"
                 required
             ></textarea>
         </div>
@@ -505,7 +532,6 @@
     </div>
 
 </div>
-
 <!-- =====================================================
      SECTION 5 — COMMITMENT & FINAL DECLARATION
 ===================================================== -->
@@ -521,6 +547,10 @@
                 Are you available throughout the complete event duration?
                 <span>*</span>
             </label>
+
+            <small>
+                Ensure you can actively participate and fulfill your responsibilities for the entire event.
+            </small>
 
             <div class="checkbox-grid">
                 <label class="checkbox-item">
@@ -544,12 +574,16 @@
             </div>
         </div>
 
-        <!-- Mentor Queries -->
+        <!-- Mentor Support -->
         <div class="input-group full-width">
             <label>
                 Can you mentor participants and answer their queries during the event?
                 <span>*</span>
             </label>
+
+            <small>
+                Selected leaders are expected to guide participants and provide support whenever needed.
+            </small>
 
             <div class="checkbox-grid">
                 <label class="checkbox-item">
@@ -580,10 +614,14 @@
                 <span>*</span>
             </label>
 
+            <small>
+                Share your ideas to improve leadership, participant engagement, collaboration, or event quality.
+            </small>
+
             <textarea
                 id="eventImprovements"
                 name="eventImprovements"
-                placeholder="Share your ideas and initiatives..."
+                placeholder="Describe the initiatives or improvements you would introduce to make the event more engaging, organized, and impactful for participants. (100–250 words)"
                 required
             ></textarea>
         </div>
@@ -594,17 +632,23 @@
                 Is there anything else you would like the organizing committee to know about you?
             </label>
 
+            <small>
+                Optional. You may share achievements, certifications, volunteering experience, or anything that strengthens your application.
+            </small>
+
             <textarea
                 id="additionalInformation"
                 name="additionalInformation"
-                placeholder="You may share additional achievements or information..."
+                placeholder="Share any additional accomplishments, leadership experiences, awards, certifications, or other relevant information that supports your application. (Optional · Up to 250 words)"
             ></textarea>
         </div>
 
         <!-- Final Agreement -->
         <div class="input-group full-width">
 
-            <label>Final Agreement <span>*</span></label>
+            <label>
+                Final Declaration <span>*</span>
+            </label>
 
             <div class="checkbox-grid">
 
@@ -625,7 +669,7 @@
                         name="agreeSelection"
                         required
                     />
-                    I understand that the organizing committee's decision regarding selection will be final.
+                    I understand and accept that the organizing committee's decision regarding selection will be final.
                 </label>
 
             </div>
