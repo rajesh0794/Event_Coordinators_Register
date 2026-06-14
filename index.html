@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Leadership Quality </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="register-hero">
+    <div class="register-content">
+
+        <h1>Student Leadership Application</h1>
+
+        <h2>Lead. Inspire. Make an Impact.</h2>
+
+        <p class="event-info">
+            <strong>Role:</strong> Student Leader & Team Mentor ·
+            <strong>Events:</strong> Nova Nexus, Mind Rush & Broken Web Fix
+        </p>
+
+        <p class="event-dates">
+            Applications close
+            <strong>June 15, 2027</strong>
+            · Selection results announced on
+            <strong>June 20, 2027</strong>
+        </p>
+
+        <p class="event-note">
+            Join our Student Leadership Program and become a guiding force for participants.
+            Selected leaders will mentor teams, coordinate event activities, support organizers,
+            and help create an exceptional experience throughout Nova Nexus 2027.
+        </p>
+
+    </div>
+</section>
+<!-- =====================================================
+     SECTION 1 — PERSONAL INFORMATION
+===================================================== -->
+<div class="mentor-form-block">
+
+    <h3>SECTION 1 · PERSONAL INFORMATION</h3>
+
+    <div class="input-grid">
+
+        <!-- Full Name -->
+        <div class="input-group">
+            <label>
+                Full Name <span>*</span>
+            </label>
+            <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="John Doe"
+                required
+            />
+        </div>
+
+        <!-- Email Address -->
+        <div class="input-group">
+            <label>
+                Email Address <span>*</span>
+            </label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="example@gmail.com"
+                required
+            />
+        </div>
+
+        <!-- Phone Number -->
+        <div class="input-group">
+            <label>
+                Phone Number <span>*</span>
+            </label>
+            <input
+                type="tel"
+                id="phoneNumber"
+                name="phoneNumber"
+                placeholder="+91 9876543210"
+                required
+            />
+        </div>
+
+        <!-- College / University -->
+        <div class="input-group">
+            <label>
+                College / University <span>*</span>
+            </label>
+            <input
+                type="text"
+                id="college"
+                name="college"
+                placeholder="Your College / University Name"
+                required
+            />
+        </div>
+
+        <!-- Department / Branch -->
+        <div class="input-group">
+            <label>
+                Department / Branch <span>*</span>
+            </label>
+            <input
+                type="text"
+                id="department"
+                name="department"
+                placeholder="Computer Science Engineering"
+                required
+            />
+        </div>
+
+        <!-- Year of Study -->
+        <div class="input-group">
+            <label>
+                Year of Study <span>*</span>
+            </label>
+            <input
+                type="text"
+                id="yearOfStudy"
+                name="yearOfStudy"
+                placeholder="3rd Year B.Tech"
+                required
+            />
+        </div>
+
+        <!-- City / State -->
+        <div class="input-group">
+            <label>
+                City / State <span>*</span>
+            </label>
+            <input
+                type="text"
+                id="cityState"
+                name="cityState"
+                placeholder="Kakinada, Andhra Pradesh"
+                required
+            />
+        </div>
+
+        <!-- Student ID / Roll Number -->
+        <div class="input-group">
+            <label>
+                Student ID / Roll Number
+            </label>
+            <input
+                type="text"
+                id="studentId"
+                name="studentId"
+                placeholder="22A91A05A1"
+            />
+        </div>
+
+    </div>
+
+</div>
+<!-- =====================================================
+     SECTION 2 — PROFESSIONAL PROFILES & EXPERIENCE
+===================================================== -->
+<div class="mentor-form-block">
+
+    <h3>SECTION 2 · PROFESSIONAL PROFILES & EXPERIENCE</h3>
+
+    <div class="input-grid">
+
+        <!-- LinkedIn Profile -->
+        <div class="input-group full-width">
+            <label>
+                LinkedIn Profile <span>*</span>
+            </label>
+            <small>
+                Share your LinkedIn profile URL.
+            </small>
+            <input
+                type="url"
+                id="linkedinProfile"
+                name="linkedinProfile"
+                placeholder="https://linkedin.com/in/your-profile"
+                required
+            />
+        </div>
+
+        <!-- Portfolio Website -->
+        <div class="input-group full-width">
+            <label>
+                Portfolio Website
+            </label>
+            <small>
+                Personal portfolio or website (Optional).
+            </small>
+            <input
+                type="url"
+                id="portfolioWebsite"
+                name="portfolioWebsite"
+                placeholder="https://yourportfolio.com"
+            />
+        </div>
+
+        <!-- Resume / CV -->
+        <div class="input-group full-width">
+            <label>
+                Resume / CV Link <span>*</span>
+            </label>
+            <small>
+                Share a public Google Drive or cloud storage link.
+            </small>
+            <input
+                type="url"
+                id="resumeLink"
+                name="resumeLink"
+                placeholder="https://drive.google.com/..."
+                required
+            />
+        </div>
+
+        <!-- Hackathons -->
+        <div class="input-group">
+            <label>
+                Number of Hackathons Participated
+            </label>
+            <input
+                type="number"
+                id="hackathonCount"
+                name="hackathonCount"
+                min="0"
+                placeholder="e.g. 5"
+            />
+        </div>
+
+        <!-- Projects -->
+        <div class="input-group">
+            <label>
+                Number of Projects Completed
+            </label>
+            <input
+                type="number"
+                id="projectCount"
+                name="projectCount"
+                min="0"
+                placeholder="e.g. 12"
+            />
+        </div>
+
+    </div>
+
+</div>
+<!-- =====================================================
+     SECTION 3 — LEADERSHIP EXPERIENCE
+===================================================== -->
+<div class="mentor-form-block">
+
+    <h3>SECTION 3 · LEADERSHIP EXPERIENCE</h3>
+
+    <div class="input-grid">
+
+        <!-- Why Student Leader -->
+        <div class="input-group full-width">
+            <label>
+                Why do you want to become a Student Leader or Mentor?
+                <span>*</span>
+            </label>
+            <small>
+                Tell us about your motivation and what inspires you to take up this responsibility.
+            </small>
+            <textarea
+                id="mentorMotivation"
+                name="mentorMotivation"
+                placeholder="Explain why you are interested in becoming a Student Leader or Mentor..."
+                required
+            ></textarea>
+        </div>
+
+        <!-- Previous Leadership Experience -->
+        <div class="input-group full-width">
+            <label>
+                Describe your previous leadership experience.
+                <span>*</span>
+            </label>
+            <small>
+                Mention any projects, clubs, teams, or organizations where you served as a leader.
+            </small>
+            <textarea
+                id="leadershipExperience"
+                name="leadershipExperience"
+                placeholder="Describe your leadership experience..."
+                required
+            ></textarea>
+        </div>
+
+        <!-- Event Organization -->
+        <div class="input-group full-width">
+            <label>
+                Have you ever organized an event, workshop, club activity, or hackathon? Explain your role.
+                <span>*</span>
+            </label>
+            <small>
+                Share your responsibilities and contributions in organizing events.
+            </small>
+            <textarea
+                id="eventOrganization"
+                name="eventOrganization"
+                placeholder="Describe your role and responsibilities..."
+                required
+            ></textarea>
+        </div>
+
+        <!-- Problem Solving -->
+        <div class="input-group full-width">
+            <label>
+                Describe a situation where you solved a major problem while leading a team.
+                <span>*</span>
+            </label>
+            <small>
+                Explain the challenge, your approach, and the final outcome.
+            </small>
+            <textarea
+                id="problemSolving"
+                name="problemSolving"
+                placeholder="Tell us about a leadership challenge you successfully handled..."
+                required
+            ></textarea>
+        </div>
+
+        <!-- Deadlines -->
+        <div class="input-group full-width">
+            <label>
+                How do you manage deadlines and responsibilities?
+                <span>*</span>
+            </label>
+            <small>
+                Describe your planning, prioritization, and time management strategy.
+            </small>
+            <textarea
+                id="deadlineManagement"
+                name="deadlineManagement"
+                placeholder="Explain how you handle deadlines and responsibilities..."
+                required
+            ></textarea>
+        </div>
+
+        <!-- Leadership Qualities -->
+        <div class="input-group full-width">
+            <label>
+                What leadership qualities make you different from others?
+                <span>*</span>
+            </label>
+            <small>
+                Highlight your strengths, communication style, and leadership philosophy.
+            </small>
+            <textarea
+                id="leadershipQualities"
+                name="leadershipQualities"
+                placeholder="Describe your unique leadership qualities..."
+                required
+            ></textarea>
+        </div>
+
+        <!-- Failure -->
+        <div class="input-group full-width">
+            <label>
+                Describe one failure that taught you an important leadership lesson.
+                <span>*</span>
+            </label>
+            <small>
+                Share what happened, what you learned, and how you improved.
+            </small>
+            <textarea
+                id="leadershipFailure"
+                name="leadershipFailure"
+                placeholder="Describe a leadership failure and the lesson you learned..."
+                required
+            ></textarea>
+        </div>
+
+        <!-- Final Selection -->
+        <div class="input-group full-width">
+            <label>
+                Why should we select you as a Student Leader for Nova Nexus, Mind Rush, or Broken Web Fix?
+                <span>*</span>
+            </label>
+            <small>
+                Convince the organizing committee why you are the right choice.
+            </small>
+            <textarea
+                id="selectionReason"
+                name="selectionReason"
+                placeholder="Explain why you should be selected as a Student Leader..."
+                required
+            ></textarea>
+        </div>
+
+    </div>
+
+</div>
+<!-- =====================================================
+     SECTION 4 — TEAM MANAGEMENT & MENTORSHIP
+===================================================== -->
+<div class="mentor-form-block">
+
+    <h3>SECTION 4 · TEAM MANAGEMENT & MENTORSHIP</h3>
+
+    <div class="input-grid">
+
+        <!-- Mentor First-Time Participants -->
+        <div class="input-group full-width">
+            <label>
+                How would you mentor first-time participants?
+                <span>*</span>
+            </label>
+            <textarea
+                id="mentorBeginners"
+                name="mentorBeginners"
+                placeholder="Explain how you would guide and support first-time participants..."
+                required
+            ></textarea>
+        </div>
+
+        <!-- Resolve Conflict -->
+        <div class="input-group full-width">
+            <label>
+                If two teammates have a serious conflict, how would you resolve it?
+                <span>*</span>
+            </label>
+            <textarea
+                id="conflictResolution"
+                name="conflictResolution"
+                placeholder="Describe your conflict resolution strategy..."
+                required
+            ></textarea>
+        </div>
+
+        <!-- Motivation -->
+        <div class="input-group full-width">
+            <label>
+                How would you motivate your team during high-pressure situations?
+                <span>*</span>
+            </label>
+            <textarea
+                id="teamMotivation"
+                name="teamMotivation"
+                placeholder="Explain your approach to keeping the team motivated..."
+                required
+            ></textarea>
+        </div>
+
+        <!-- Non Contributing Member -->
+        <div class="input-group full-width">
+            <label>
+                What would you do if one team member is not contributing?
+                <span>*</span>
+            </label>
+            <textarea
+                id="inactiveMember"
+                name="inactiveMember"
+                placeholder="Describe how you would handle this situation..."
+                required
+            ></textarea>
+        </div>
+
+        <!-- Communication Style -->
+        <div class="input-group full-width">
+            <label>
+                Describe your communication style while leading a team.
+                <span>*</span>
+            </label>
+            <textarea
+                id="communicationStyle"
+                name="communicationStyle"
+                placeholder="Describe your leadership communication style..."
+                required
+            ></textarea>
+        </div>
+
+        <!-- Team Organization -->
+        <div class="input-group full-width">
+            <label>
+                What strategies would you use to keep your team organized during the event?
+                <span>*</span>
+            </label>
+            <textarea
+                id="organizationStrategy"
+                name="organizationStrategy"
+                placeholder="Explain your planning and coordination strategy..."
+                required
+            ></textarea>
+        </div>
+
+        <!-- Innovation -->
+        <div class="input-group full-width">
+            <label>
+                How would you encourage innovation and creativity among participants?
+                <span>*</span>
+            </label>
+            <textarea
+                id="innovationStrategy"
+                name="innovationStrategy"
+                placeholder="Share your ideas for encouraging creativity and innovation..."
+                required
+            ></textarea>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     SECTION 5 — COMMITMENT & FINAL DECLARATION
+===================================================== -->
+<div class="mentor-form-block">
+
+    <h3>SECTION 5 · COMMITMENT & FINAL DECLARATION</h3>
+
+    <div class="input-grid">
+
+        <!-- Event Availability -->
+        <div class="input-group full-width">
+            <label>
+                Are you available throughout the complete event duration?
+                <span>*</span>
+            </label>
+
+            <div class="checkbox-grid">
+                <label class="checkbox-item">
+                    <input
+                        type="radio"
+                        name="eventAvailability"
+                        value="Yes"
+                        required
+                    />
+                    Yes
+                </label>
+
+                <label class="checkbox-item">
+                    <input
+                        type="radio"
+                        name="eventAvailability"
+                        value="No"
+                    />
+                    No
+                </label>
+            </div>
+        </div>
+
+        <!-- Mentor Queries -->
+        <div class="input-group full-width">
+            <label>
+                Can you mentor participants and answer their queries during the event?
+                <span>*</span>
+            </label>
+
+            <div class="checkbox-grid">
+                <label class="checkbox-item">
+                    <input
+                        type="radio"
+                        name="mentorSupport"
+                        value="Yes"
+                        required
+                    />
+                    Yes
+                </label>
+
+                <label class="checkbox-item">
+                    <input
+                        type="radio"
+                        name="mentorSupport"
+                        value="No"
+                    />
+                    No
+                </label>
+            </div>
+        </div>
+
+        <!-- Improvements -->
+        <div class="input-group full-width">
+            <label>
+                If selected, what initiatives or improvements would you like to introduce for the event?
+                <span>*</span>
+            </label>
+
+            <textarea
+                id="eventImprovements"
+                name="eventImprovements"
+                placeholder="Share your ideas and initiatives..."
+                required
+            ></textarea>
+        </div>
+
+        <!-- Additional Information -->
+        <div class="input-group full-width">
+            <label>
+                Is there anything else you would like the organizing committee to know about you?
+            </label>
+
+            <textarea
+                id="additionalInformation"
+                name="additionalInformation"
+                placeholder="You may share additional achievements or information..."
+            ></textarea>
+        </div>
+
+        <!-- Final Agreement -->
+        <div class="input-group full-width">
+
+            <label>Final Agreement <span>*</span></label>
+
+            <div class="checkbox-grid">
+
+                <label class="checkbox-item">
+                    <input
+                        type="checkbox"
+                        id="agreeResponsibilities"
+                        name="agreeResponsibilities"
+                        required
+                    />
+                    I agree to fulfill my responsibilities if selected as a Student Leader or Mentor.
+                </label>
+
+                <label class="checkbox-item">
+                    <input
+                        type="checkbox"
+                        id="agreeSelection"
+                        name="agreeSelection"
+                        required
+                    />
+                    I understand that the organizing committee's decision regarding selection will be final.
+                </label>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <button type="submit" class="mentor-submit-btn">
+        Submit Leadership Application
+    </button>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
