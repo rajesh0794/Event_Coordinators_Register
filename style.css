@@ -252,7 +252,7 @@
 
 .input-group input::placeholder,
 .input-group textarea::placeholder{
-    color:#999;
+    color:rgba(0,0,0,0.35);
 }
 
 .input-group input:focus,
