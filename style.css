@@ -6,6 +6,59 @@
     --font-sub:'Space Grotesk', sans-serif;
 }
 
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: var(--font-main);
+    line-height: 1.5;
+    background: #f7f7f7;
+    color: #111;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+form#leadershipForm {
+    width: min(100%, 980px);
+    margin: 0 auto;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.input-group.full-width {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+    .input-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.mentor-form-block {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.success-card {
+    width: min(100%, 720px);
+}
+
 /* =========================================================
    REGISTER HERO
 ========================================================= */
@@ -751,4 +804,274 @@
         font-size:13px;
         word-break:break-all;
     }
+}
+
+/* =========================================================
+   SUCCESS SECTION
+========================================================= */
+
+.success-section{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:60px 5%;
+    background:#f3f3f3;
+}
+
+.success-card{
+    width:100%;
+    max-width:720px;
+    margin:0 auto;
+    background:#f8f8f8;
+    border:2px solid #222;
+    box-shadow:8px 8px 0px #222;
+    padding:52px 44px;
+    position:relative;
+    overflow:hidden;
+    animation:fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp{
+    from{ opacity:0; transform:translateY(24px); }
+    to{   opacity:1; transform:translateY(0);    }
+}
+
+.success-top-line{
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:5px;
+    background:linear-gradient(90deg,#7C3AED 0%,#9333EA 50%,#EC4899 100%);
+}
+
+.success-icon{
+    width:72px; height:72px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#7C3AED,#EC4899);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    font-weight:700;
+    border:2px solid #222;
+    box-shadow:4px 4px 0px #222;
+}
+
+.success-card h1{
+    font-size:22px;
+    font-weight:700;
+    color:#111;
+    text-align:center;
+    margin-bottom:10px;
+    font-family:var(--font-main);
+}
+
+.success-desc{
+    font-size:13px;
+    color:#6b7280;
+    line-height:1.8;
+    text-align:center;
+    margin-bottom:16px;
+    font-family:var(--font-main);
+}
+
+.success-event{
+    text-align:center;
+    font-size:12px;
+    color:#9ca3af;
+    margin-bottom:20px;
+    font-family:var(--font-main);
+}
+
+.success-event strong{
+    color:#7C3AED;
+    font-weight:700;
+}
+
+/* APPLICATION ID BOX */
+
+.application-highlight{
+    border:2px solid #222;
+    background:white;
+    box-shadow:4px 4px 0px #222;
+    padding:16px 20px;
+    margin-bottom:18px;
+    word-break: break-word;
+}
+
+.application-highlight > span{
+    display:block;
+    font-size:10px;
+    color:#888;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+    margin-bottom:8px;
+    font-family:var(--font-main);
+}
+
+.application-id-wrapper{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.application-id-wrapper h2{
+    font-size:18px;
+    font-weight:700;
+    color:#111;
+    letter-spacing:0.08em;
+    font-family:var(--font-main);
+}
+
+.application-id-wrapper button{
+    height:36px;
+    padding:0 14px;
+    border:2px solid #222;
+    background:#111;
+    color:white;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:3px 3px 0px #222;
+    font-family:var(--font-main);
+    transition:0.2s ease;
+}
+
+.application-id-wrapper button:hover{
+    background:#000;
+    transform:translateY(-2px);
+}
+
+/* IMPORTANT NOTE */
+
+.important-note{
+    border:2px solid #d1a700;
+    background:#fff7d8;
+    color:#2b230f;
+    font-size:12px;
+    line-height:1.75;
+    padding:14px 18px;
+    box-shadow:3px 3px 0px #222;
+    margin-bottom:14px;
+    font-family:var(--font-main);
+}
+
+/* MAIL INFO */
+
+.mail-info{
+    font-size:12px;
+    color:#6b7280;
+    background:#f0f0f0;
+    border:1px solid #ddd;
+    padding:10px 16px;
+    text-align:center;
+    margin-bottom:18px;
+    font-family:var(--font-main);
+}
+
+/* NEXT STEPS */
+
+.next-steps{
+    border:2px solid #222;
+    background:white;
+    box-shadow:3px 3px 0px #222;
+    padding:16px 20px;
+    margin-bottom:20px;
+}
+
+.next-steps h3{
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.8px;
+    color:#9333EA;
+    margin-bottom:10px;
+    font-family:var(--font-main);
+}
+
+.next-steps ul{
+    margin:0;
+    padding-left:20px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.next-steps ul li{
+    font-size:12.5px;
+    color:#374151;
+    line-height:1.6;
+    font-family:var(--font-main);
+}
+
+/* ACTION BUTTONS */
+
+.success-actions{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.primary-btn,
+.secondary-btn{
+    min-width: 180px;
+    flex: 1 1 220px;
+    flex:1;
+    height:46px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+    font-weight:700;
+    border:2px solid #222;
+    box-shadow:4px 4px 0px #222;
+    text-decoration:none;
+    transition:0.2s ease;
+    font-family:var(--font-main);
+}
+
+.primary-btn{
+    background:#7C3AED;
+    color:white;
+}
+
+.secondary-btn{
+    background:white;
+    color:#111;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* FIELD ERROR HIGHLIGHT */
+
+.field-error{
+    border-color:#EC4899 !important;
+    box-shadow:0 0 0 4px rgba(236,72,153,0.15) !important;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+    .success-card{ padding:36px 24px; }
+    .success-card h1{ font-size:20px; }
+}
+
+@media(max-width:480px){
+    .success-section{ padding:32px 4%; }
+    .success-card{ padding:28px 16px; }
+    .success-card h1{ font-size:18px; }
+    .success-desc{ font-size:12px; }
+    .application-id-wrapper{ flex-direction:column; align-items:flex-start; }
+    .application-id-wrapper button{ width:100%; }
+    .primary-btn,.secondary-btn{ min-width:100%; }
 }
