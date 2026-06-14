@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<form id="leadershipForm" novalidate>
 <section class="register-hero">
     <div class="register-content">
 
@@ -215,47 +216,47 @@
                 required
             />
         </div>
-<!-- Hackathons -->
-<div class="input-group">
-    <label>
-        Number of Hackathons Participated
-    </label>
 
-    <small>
-        Include college, national, or online hackathons you have participated in.
-    </small>
+        <!-- Hackathons -->
+        <div class="input-group full-width">
+            <label>
+                Number of Hackathons Participated
+            </label>
+            <small>
+                Include college, national, or online hackathons you have participated in.
+            </small>
+            <input
+                type="number"
+                id="hackathonCount"
+                name="hackathonCount"
+                min="0"
+                placeholder="Total hackathons participated (e.g., 5)"
+            />
+        </div>
 
-    <input
-        type="number"
-        id="hackathonCount"
-        name="hackathonCount"
-        min="0"
-        placeholder="Enter the total number of hackathons you have participated in (e.g., 5)"
-    />
-</div>
+        <!-- Projects -->
+        <div class="input-group full-width">
+            <label>
+                Number of Projects Completed
+            </label>
+            <small>
+                Count academic, personal, freelance, or open-source projects you have successfully completed.
+            </small>
+            <input
+                type="number"
+                id="projectCount"
+                name="projectCount"
+                min="0"
+                placeholder="Total projects completed (e.g., 12)"
+            />
+        </div>
 
-<!-- Projects -->
-<div class="input-group">
-    <label>
-        Number of Projects Completed
-    </label>
+    </div>
 
-    <small>
-        Count academic, personal, freelance, or open-source projects you have successfully completed.
-    </small>
-
-    <input
-        type="number"
-        id="projectCount"
-        name="projectCount"
-        min="0"
-        placeholder="Enter the total number of completed projects (e.g., 12)"
-    />
-</div>
-</div>
 <!-- =====================================================
      SECTION 3 — LEADERSHIP EXPERIENCE
 ===================================================== -->
+</div>
 <div class="mentor-form-block">
 
     <h3>SECTION 3 · LEADERSHIP EXPERIENCE</h3>
@@ -683,6 +684,7 @@
     </button>
 
 </div>
+</form>
 <script src="app.js"></script>
 </body>
 </html>

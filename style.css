@@ -1,6 +1,18 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
 
+*,*::before,*::after{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:var(--font-main);
+    background:#f3f3f3;
+    overflow-x:hidden;
+}
+
 :root{
     --font-main:'Space Grotesk', sans-serif;
     --font-sub:'Space Grotesk', sans-serif;
@@ -235,6 +247,21 @@
     outline:none;
     transition:0.25s ease;
     box-sizing:border-box;
+}
+
+.input-group input[type="number"]{
+    height:52px;
+    padding:16px 14px;
+}
+
+/* hide number spinners */
+.input-group input[type="number"]::-webkit-inner-spin-button,
+.input-group input[type="number"]::-webkit-outer-spin-button{
+    -webkit-appearance:none;
+    margin:0;
+}
+.input-group input[type="number"]{
+    -moz-appearance:textfield;
 }
 
 .input-group textarea{
