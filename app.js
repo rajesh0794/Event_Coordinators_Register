@@ -1,4 +1,4 @@
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbwXjESRYX28hnabIUzScvcEjckvtm7s7fRvkGEToCFH9BqMlcZGtglHEPYLCle32odgDA/exec";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzlRL8Jr_uP1rOERH06_E94FRcbO8ScLu5_1Z_gFIFU9OHgpExjfqY02BLyIispSJbaAQ/exec";
 
 // ─── APPLICATION ID GENERATOR ───────────────────────────────
 function generateApplicationId() {
