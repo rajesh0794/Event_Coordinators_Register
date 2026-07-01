@@ -58,6 +58,7 @@ function validateForm() {
 
     return true;
 }
+document.addEventListener("DOMContentLoaded", function () {
 document.getElementById("leadershipForm").addEventListener("submit", async function (e) {
     e.preventDefault();
 
@@ -107,13 +108,15 @@ document.getElementById("leadershipForm").addEventListener("submit", async funct
         agreeSelection:        document.getElementById("agreeSelection").checked,
     };
     try {
-        await fetch(SHEET_URL, {
+        const res = await fetch(SHEET_URL, {
             method:  "POST",
-            mode:    "no-cors",
+            mode:    "cors",
             headers: { "Content-Type": "text/plain" },
             body:    JSON.stringify(data),
         });
-        document.getElementById("applicationIdText").textContent = appId;
+        const result = await res.json();
+        if (!result.success) throw new Error(result.error || "Server error");
+        document.getElementById("applicationIdText").textContent = result.applicationId || appId;
         document.getElementById("leadershipForm").style.display   = "none";
         document.querySelector(".register-hero").style.display    = "none";
         document.getElementById("successSection").style.display   = "block";
@@ -122,6 +125,7 @@ document.getElementById("leadershipForm").addEventListener("submit", async funct
     } catch (err) {
         btn.disabled    = false;
         btn.textContent = "Submit Leadership Application";
-        alert("Submission failed. Please check your connection and try again.");
+        alert("Submission failed: " + err.message);
     }
+});
 });
