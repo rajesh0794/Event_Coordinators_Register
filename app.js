@@ -7,7 +7,6 @@ function generateApplicationId() {
     }
     return `SL-${random}`;
 }
-
 function copyAppId() {
     const id = document.getElementById("applicationIdText").textContent;
     navigator.clipboard.writeText(id).then(() => {
@@ -25,7 +24,6 @@ function fireConfetti() {
             particleCount: Math.floor(count * particleRatio)
         }));
     }
-
     fire(0.25, { spread: 26,  startVelocity: 55, colors: ["#7C3AED","#9333EA","#EC4899"] });
     fire(0.2,  { spread: 60,  colors: ["#ffffff","#a78bfa"] });
     fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8, colors: ["#7C3AED","#EC4899","#fff"] });
@@ -43,7 +41,6 @@ function validateForm() {
         "communicationStyle","organizationStrategy","innovationStrategy",
         "eventImprovements"
     ];
-
     for (const id of required) {
         const el = document.getElementById(id);
         if (!el || !el.value.trim()) {
@@ -82,15 +79,11 @@ document.getElementById("leadershipForm").addEventListener("submit", async funct
         yearOfStudy:           document.getElementById("yearOfStudy").value.trim(),
         cityState:             document.getElementById("cityState").value.trim(),
         studentId:             document.getElementById("studentId").value.trim(),
-
-        // Section 2
         linkedinProfile:       document.getElementById("linkedinProfile").value.trim(),
         portfolioWebsite:      document.getElementById("portfolioWebsite").value.trim(),
         resumeLink:            document.getElementById("resumeLink").value.trim(),
         hackathonCount:        document.getElementById("hackathonCount").value,
         projectCount:          document.getElementById("projectCount").value,
-
-        // Section 3
         mentorMotivation:      document.getElementById("mentorMotivation").value.trim(),
         leadershipExperience:  document.getElementById("leadershipExperience").value.trim(),
         eventOrganization:     document.getElementById("eventOrganization").value.trim(),
@@ -99,8 +92,6 @@ document.getElementById("leadershipForm").addEventListener("submit", async funct
         leadershipQualities:   document.getElementById("leadershipQualities").value.trim(),
         leadershipFailure:     document.getElementById("leadershipFailure").value.trim(),
         selectionReason:       document.getElementById("selectionReason").value.trim(),
-
-        // Section 4
         mentorBeginners:       document.getElementById("mentorBeginners").value.trim(),
         conflictResolution:    document.getElementById("conflictResolution").value.trim(),
         teamMotivation:        document.getElementById("teamMotivation").value.trim(),
@@ -108,8 +99,6 @@ document.getElementById("leadershipForm").addEventListener("submit", async funct
         communicationStyle:    document.getElementById("communicationStyle").value.trim(),
         organizationStrategy:  document.getElementById("organizationStrategy").value.trim(),
         innovationStrategy:    document.getElementById("innovationStrategy").value.trim(),
-
-        // Section 5
         eventAvailability:     document.querySelector('input[name="eventAvailability"]:checked')?.value || "",
         mentorSupport:         document.querySelector('input[name="mentorSupport"]:checked')?.value || "",
         eventImprovements:     document.getElementById("eventImprovements").value.trim(),
@@ -117,7 +106,6 @@ document.getElementById("leadershipForm").addEventListener("submit", async funct
         agreeResponsibilities: document.getElementById("agreeResponsibilities").checked,
         agreeSelection:        document.getElementById("agreeSelection").checked,
     };
-
     try {
         await fetch(SHEET_URL, {
             method:  "POST",
@@ -125,16 +113,12 @@ document.getElementById("leadershipForm").addEventListener("submit", async funct
             headers: { "Content-Type": "text/plain" },
             body:    JSON.stringify(data),
         });
-
-        // show success
         document.getElementById("applicationIdText").textContent = appId;
         document.getElementById("leadershipForm").style.display   = "none";
         document.querySelector(".register-hero").style.display    = "none";
         document.getElementById("successSection").style.display   = "block";
-
         window.scrollTo({ top: 0, behavior: "smooth" });
         setTimeout(fireConfetti, 400);
-
     } catch (err) {
         btn.disabled    = false;
         btn.textContent = "Submit Leadership Application";

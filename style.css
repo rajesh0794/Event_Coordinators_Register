@@ -58,11 +58,6 @@ form#leadershipForm {
 .success-card {
     width: min(100%, 720px);
 }
-
-/* =========================================================
-   REGISTER HERO
-========================================================= */
-
 .register-hero{
     background:#0d0d0d;
     padding:52px 5% 44px;
@@ -144,8 +139,6 @@ form#leadershipForm {
     font-family:var(--font-main);
     max-width:640px;
 }
-
-/* ---- TABLET ---- */
 @media(max-width:768px){
 
     .register-hero{
@@ -174,8 +167,6 @@ form#leadershipForm {
         font-family:var(--font-main);
     }
 }
-
-/* ---- MOBILE ---- */
 @media(max-width:480px){
 
     .register-hero{
@@ -208,11 +199,6 @@ form#leadershipForm {
         padding-top:14px;
     }
 }
-
-/* =========================================================
-   CHECKBOX / RADIO GRID
-========================================================= */
-
 .checkbox-grid{
     display:flex;
     flex-direction:column;
@@ -243,11 +229,6 @@ form#leadershipForm {
     box-sizing:border-box;
     padding:0;
 }
-
-/* =========================================================
-   INPUT GRID
-========================================================= */
-
 .input-grid{
     display:flex;
     flex-direction:column;
@@ -263,11 +244,6 @@ form#leadershipForm {
 .input-group.full-width{
     width:100%;
 }
-
-/* =========================================================
-   LABELS
-========================================================= */
-
 .input-group label{
     font-size:12px;
     font-weight:600;
@@ -278,11 +254,6 @@ form#leadershipForm {
 .input-group label span{
     color:#EC4899;
 }
-
-/* =========================================================
-   INPUT FIELDS
-========================================================= */
-
 .input-group input,
 .input-group textarea,
 .input-group select{
@@ -314,11 +285,6 @@ form#leadershipForm {
     border-color:#7C3AED;
     box-shadow:0 0 0 4px rgba(124,58,237,0.12);
 }
-
-/* =========================================================
-   SMALL HELPER TEXT
-========================================================= */
-
 .input-group small{
     font-size:13px;
     font-weight:400;
@@ -327,11 +293,6 @@ form#leadershipForm {
     margin-top:-4px;
     font-family:var(--font-main);
 }
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
 @media (max-width:768px){
 
     .input-grid{
@@ -361,11 +322,6 @@ form#leadershipForm {
     }
 
 }
-
-/* =========================================================
-   MENTOR FORM SECTION
-========================================================= */
-
 .mentor-form-section{
     padding:16px 5% 40px;
     background:#f3f3f3;
@@ -378,11 +334,6 @@ form#leadershipForm {
     border:2px solid #222;
     box-shadow:6px 6px 0px #222;
 }
-
-/* =========================================================
-   HEADER
-========================================================= */
-
 .mentor-form-header{
     padding:28px 32px;
     border-bottom:1px solid #ddd;
