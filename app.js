@@ -108,15 +108,13 @@ document.getElementById("leadershipForm").addEventListener("submit", async funct
         agreeSelection:        document.getElementById("agreeSelection").checked,
     };
     try {
-        const res = await fetch(SHEET_URL, {
+        await fetch(SHEET_URL, {
             method:  "POST",
-            mode:    "cors",
+            mode:    "no-cors",
             headers: { "Content-Type": "text/plain" },
             body:    JSON.stringify(data),
         });
-        const result = await res.json();
-        if (!result.success) throw new Error(result.error || "Server error");
-        document.getElementById("applicationIdText").textContent = result.applicationId || appId;
+        document.getElementById("applicationIdText").textContent = appId;
         document.getElementById("leadershipForm").style.display   = "none";
         document.querySelector(".register-hero").style.display    = "none";
         document.getElementById("successSection").style.display   = "block";
@@ -125,7 +123,7 @@ document.getElementById("leadershipForm").addEventListener("submit", async funct
     } catch (err) {
         btn.disabled    = false;
         btn.textContent = "Submit Leadership Application";
-        alert("Submission failed: " + err.message);
+        alert("Submission failed. Please check your connection and try again.");
     }
 });
 });
