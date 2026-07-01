@@ -1,6 +1,4 @@
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbzlRL8Jr_uP1rOERH06_E94FRcbO8ScLu5_1Z_gFIFU9OHgpExjfqY02BLyIispSJbaAQ/exec";
-
-// ─── APPLICATION ID GENERATOR ───────────────────────────────
 function generateApplicationId() {
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     let random = "";
@@ -10,7 +8,6 @@ function generateApplicationId() {
     return `SL-${random}`;
 }
 
-// ─── COPY APP ID ─────────────────────────────────────────────
 function copyAppId() {
     const id = document.getElementById("applicationIdText").textContent;
     navigator.clipboard.writeText(id).then(() => {
@@ -19,8 +16,6 @@ function copyAppId() {
         setTimeout(() => btn.textContent = "Copy", 2000);
     });
 }
-
-// ─── CONFETTI ────────────────────────────────────────────────
 function fireConfetti() {
     const count = 220;
     const defaults = { origin: { y: 0.6 } };
@@ -37,8 +32,6 @@ function fireConfetti() {
     fire(0.1,  { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
     fire(0.1,  { spread: 120, startVelocity: 45 });
 }
-
-// ─── VALIDATE REQUIRED FIELDS ────────────────────────────────
 function validateForm() {
     const required = [
         "fullName","email","phoneNumber","college","department",
@@ -61,7 +54,6 @@ function validateForm() {
             return false;
         }
     }
-
     if (!document.querySelector('input[name="eventAvailability"]:checked')) return false;
     if (!document.querySelector('input[name="mentorSupport"]:checked'))     return false;
     if (!document.getElementById("agreeResponsibilities").checked)           return false;
@@ -69,8 +61,6 @@ function validateForm() {
 
     return true;
 }
-
-// ─── SUBMIT ──────────────────────────────────────────────────
 document.getElementById("leadershipForm").addEventListener("submit", async function (e) {
     e.preventDefault();
 
@@ -78,17 +68,12 @@ document.getElementById("leadershipForm").addEventListener("submit", async funct
         alert("Please fill in all required fields before submitting.");
         return;
     }
-
     const btn  = document.querySelector(".mentor-submit-btn");
     const appId = generateApplicationId();
-
     btn.disabled    = true;
     btn.textContent = "Submitting...";
-
     const data = {
         applicationId: appId,
-
-        // Section 1
         fullName:              document.getElementById("fullName").value.trim(),
         email:                 document.getElementById("email").value.trim(),
         phoneNumber:           document.getElementById("phoneNumber").value.trim(),
