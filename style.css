@@ -313,8 +313,8 @@ form#leadershipForm {
     .input-group input,
     .input-group textarea,
     .input-group select{
-        padding:14px 12px;
-        font-size:13.5px;
+        padding:12px 12px;
+        font-size:14px;
     }
 
     .input-group label{
