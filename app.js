@@ -1,4 +1,4 @@
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbzlRL8Jr_uP1rOERH06_E94FRcbO8ScLu5_1Z_gFIFU9OHgpExjfqY02BLyIispSJbaAQ/exec";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwMfmjguD5X0W_zwTOTQ9m0IA-2Z0NW1XntJaLJtvd3Ecpn55fx84hc1QZsTgUuGAjPYA/exec";
 function generateApplicationId() {
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     let random = "";
