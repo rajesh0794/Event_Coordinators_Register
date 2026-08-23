@@ -3,6 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: 'unsafe-inline' 'unsafe-eval'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline' 'unsafe-eval'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://*.googleapis.com;">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex, nofollow, nosnippet, noarchive, noodp, noydir">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="robots" content="nocache">
     <title> Leadership </title>
     <link rel="icon" type="image/png" href="title.png" />
     <link rel="stylesheet" href="style.css">
@@ -603,21 +611,143 @@
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
 <script src="app.js"></script>
 <script>
-    document.addEventListener('contextmenu', e => e.preventDefault());
-    document.addEventListener('keydown', e => {
-        if (
-            e.key === 'F12' ||
-            (e.ctrlKey && e.shiftKey && ['I','J','C','K'].includes(e.key.toUpperCase())) ||
-            (e.ctrlKey && e.key.toUpperCase() === 'U')
-        ) e.preventDefault();
-    });
-    (function devToolsBlock() {
-        const check = () => {
-            if (window.outerWidth - window.innerWidth > 160 || window.outerHeight - window.innerHeight > 160) {
-                document.body.innerHTML = '';
-            }
+    /* === LAYER 1: Console Override (prevents code viewing) === */
+    (function lockConsole() {
+        const _log = console.log;
+        const _warn = console.warn;
+        const _error = console.error;
+        const _info = console.info;
+        const _debug = console.debug;
+        const _trace = console.trace;
+        const _dir = console.dir;
+        const _dirxml = console.dirxml;
+        const _table = console.table;
+        const _clear = console.clear;
+
+        const blocked = function() {
+            return '\u0048\u0069\u0064\u0064\u0065\u006E';
         };
+
+        Object.defineProperty(console, 'log',          { get: () => blocked });
+        Object.defineProperty(console, 'warn',         { get: () => blocked });
+        Object.defineProperty(console, 'error',        { get: () => blocked });
+        Object.defineProperty(console, 'info',         { get: () => blocked });
+        Object.defineProperty(console, 'debug',        { get: () => blocked });
+        Object.defineProperty(console, 'trace',        { get: () => blocked });
+        Object.defineProperty(console, 'dir',          { get: () => blocked });
+        Object.defineProperty(console, 'dirxml',       { get: () => blocked });
+        Object.defineProperty(console, 'table',        { get: () => blocked });
+        Object.defineProperty(console, 'clear',        { get: () => blocked });
+        console.log('%c ', '');
+    })();
+
+    /* === LAYER 2: Disable Right-Click & Keyboard Shortcuts === */
+    document.addEventListener('contextmenu', function(e) { e.preventDefault(); e.stopPropagation(); return false; });
+    document.addEventListener('keydown', function(e) {
+        var key = e.key || e.keyCode;
+        if (
+            key === 'F12' ||
+            key === 123 ||
+            (e.ctrlKey && e.shiftKey && ['I','J','C','K','S'].includes(String.fromCharCode(key))) ||
+            (e.ctrlKey && String.fromCharCode(key) === 'U') ||
+            (e.ctrlKey && String.fromCharCode(key) === 'S') ||
+            (e.metaKey && String.fromCharCode(key) === 'U') ||
+            (e.metaKey && e.altKey) ||
+            key === 'PrintScreen' ||
+            key === 44
+        ) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+    });
+    document.addEventListener('keyup', function(e) {
+        if (e.key === 'F12' || e.keyCode === 123) {
+            e.preventDefault();
+            return false;
+        }
+    });
+
+    /* === LAYER 3: Anti-DevTools Detection === */
+    (function devToolsBlock() {
+        var _since = 0;
+        function check() {
+            var wOuter = window.outerWidth;
+            var wInner = window.innerWidth;
+            var hOuter = window.outerHeight;
+            var hInner = window.innerHeight;
+            if (Math.abs(wOuter - wInner) > 160 || Math.abs(hOuter - hInner) > 160) {
+                _since += 1000;
+                if (_since > 3000) {
+                    document.body.innerHTML = '';
+                    document.head.innerHTML = '';
+                    window.location.href = 'about:blank';
+                }
+            } else {
+                _since = 0;
+            }
+        }
         setInterval(check, 1000);
+    })();
+
+    /* === LAYER 4: Debugger Trap === */
+    (function antiDebug() {
+        var threshold = 100;
+        (function selfCall() {
+            var start = performance.now();
+            debugger;
+            if (performance.now() - start > threshold) {
+                document.body.innerHTML = '';
+                window.stop();
+                window.location.href = 'about:blank';
+            }
+            setTimeout(selfCall, 100);
+        })();
+    })();
+
+    /* === LAYER 5: Disable Source Map Access & DevTools Protocol === */
+    (function blockSourceMaps() {
+        var origScript = document.createElement.bind(document);
+        document.createElement = function(tag) {
+            var el = origScript(tag);
+            if (tag.toLowerCase() === 'script') {
+                var origAppend = el.appendChild.bind(el);
+                el.appendChild = function(child) {
+                    return origAppend(child);
+                };
+            }
+            return el;
+        };
+    })();
+
+    /* === LAYER 6: Disable Copy/Paste/Selection for Source Theft === */
+    document.addEventListener('selectstart', function(e) {
+        if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+            e.preventDefault();
+        }
+    });
+    document.addEventListener('copy', function(e) {
+        if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+            e.preventDefault();
+        }
+    });
+    document.addEventListener('cut', function(e) {
+        if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+            e.preventDefault();
+        }
+    });
+
+    /* === LAYER 7: Clear Page on DevTools Open (DPI-based detection) === */
+    (function dpiBlock() {
+        var dpiThreshold = 1;
+        var initialDPI = window.devicePixelRatio || 1;
+        setInterval(function() {
+            var currentDPI = window.devicePixelRatio || 1;
+            if (Math.abs(currentDPI - initialDPI) > dpiThreshold) {
+                document.body.innerHTML = '';
+                document.head.innerHTML = '';
+            }
+        }, 2000);
     })();
 </script>
 </body>

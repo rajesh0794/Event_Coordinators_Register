@@ -1,0 +1,454 @@
+<?
+  // ---- Helper: fallback for empty/undefined values ----
+  var safe = function (v) {
+    return (v === undefined || v === null || v === "") ? "—" : v;
+  };
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<base target="_top">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Nova Nexus Application Received</title>
+<style>
+  
+  body { margin:0; padding:0; }
+  table { border-collapse: collapse; }
+  img { border:0; outline:none; text-decoration:none; }
+  a { text-decoration:none; }
+
+  @media only screen and (max-width:600px){
+
+  .nn-wrapper{
+      padding:10px !important;
+  }
+
+  .nn-px{
+      padding:18px !important;
+  }
+
+  .nn-header-pad{
+      padding:28px 18px !important;
+  }
+
+  .nn-logo{
+      font-size:24px !important;
+  }
+
+  .nn-tagline{
+      font-size:12px !important;
+  }
+
+  .nn-h1{
+      font-size:22px !important;
+      line-height:28px !important;
+  }
+
+  .nn-body-text{
+      font-size:15px !important;
+      line-height:24px !important;
+  }
+
+  .nn-appid-value{
+      font-size:18px !important;
+      line-height:24px !important;
+      letter-spacing:0 !important;
+      word-break:break-all !important;
+      white-space:normal !important;
+  }
+
+  .nn-step-text{
+      font-size:14px !important;
+  }
+
+  .nn-btn-pad{
+      display:block !important;
+      width:100% !important;
+      box-sizing:border-box !important;
+      text-align:center !important;
+      padding:16px 20px !important;
+  }
+
+  .nn-footer-pad{
+      padding:24px 18px !important;
+  }
+
+}
+</style>
+</head>
+
+<body style="margin:0;padding:0;background-color:#eef1f6;
+font-family:'Space Grotesk',Arial,sans-serif;
+font-weight:500;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#eef1f6;">
+<tr>
+<td class="nn-wrapper" align="center" style="padding:40px 16px;">
+
+<table role="presentation"
+       width="100%"
+       cellpadding="0"
+       cellspacing="0"
+       border="0"
+       style="
+           width:100%;
+           max-width:600px;
+           margin:0 auto;
+           background:#ffffff;
+           border:1px solid #e5e7eb;
+           border-radius:12px;
+           border-collapse:collapse;
+           overflow:hidden;
+           box-shadow:0 12px 40px rgba(15,15,15,.15);
+">
+    <!-- HEADER -->
+<tr>
+  <td class="nn-header-pad" align="center"
+      style="
+          background:linear-gradient(135deg,#0f172a 0%,#1e293b 40%,#312e81 100%);
+          padding:48px 30px;
+      ">
+
+    <table role="presentation" cellpadding="0" cellspacing="0">
+
+      <tr>
+        <td align="center"
+            class="nn-logo"
+            style="
+                font-family:'Space Grotesk',Arial,sans-serif;
+                font-size:30px;
+                font-weight:700;
+                color:#ffffff;
+                letter-spacing:-0.5px;
+            ">
+          Nova Nexus
+        </td>
+      </tr>
+
+      <tr>
+        <td align="center"
+            class="nn-tagline"
+            style="
+                padding-top:8px;
+                font-family:'Space Grotesk',Arial,sans-serif;
+                font-size:14px;
+                font-weight:500;
+                color:#c7d2fe;
+                letter-spacing:0.9px;
+                text-transform:uppercase;
+            ">
+          STUDENT LEADERSHIP RECRUITMENT 2026
+        </td>
+      </tr>
+
+    </table>
+
+  </td>
+</tr>
+
+  <!-- ACCENT BAR -->
+  <tr>
+    <td style="height:4px;background:linear-gradient(90deg,#6366f1,#8b5cf6,#ec4899);font-size:0;line-height:0;">&nbsp;</td>
+  </tr>
+
+  <!-- BODY -->
+  <tr>
+    <td class="nn-px" style="padding:40px 40px 8px 40px;">
+
+      <!-- status pill -->
+      <table role="presentation" width="100%">
+  <tr>
+    <td align="center">
+
+      <div style="
+        display:inline-block;
+        padding:6px 18px;
+        border-bottom:2px solid #ef4444;
+        font-family:'Space Grotesk',Arial,sans-serif;
+        font-size:15px;
+        font-weight:700;
+        letter-spacing:2px;
+        color:#4338ca;
+        text-transform:uppercase;
+      ">
+        Application Received!
+      </div>
+
+    </td>
+  </tr>
+</table>
+      <h1 class="nn-h1" style="margin:24px 0 8px 0;color:#111827;font-size:26px;font-weight:800;letter-spacing:-0.3px;">
+        You're in, <?= safe(data.fullName) ?> 
+      </h1>
+
+      <p class="nn-body-text" style="margin:0;font-size:16px;line-height:27px;color:#4b5563;">
+        Thanks for applying to the <strong style="color:#1f2937;">Nova Nexus Leadership Team</strong>.
+        We've received your application and our Core Team will review it shortly.
+      
+      </p>
+
+    </td>
+  </tr>
+
+ <!-- APPLICATION ID -->
+<!-- APPLICATION ID -->
+<tr>
+  <td class="nn-px" align="center" style="padding:20px 16px 0 16px;">
+
+    <table role="presentation" width="520" cellpadding="0" cellspacing="0" border="0"
+      style="
+        width:100%;
+        max-width:520px;
+        border:1px dashed #818cf8;
+        border-radius:14px;
+        background:#f8faff;
+      ">
+
+      <tr>
+        <td align="center" style="padding:22px 16px;">
+
+          <div style="
+            font-family:'Space Grotesk',Arial,sans-serif;
+            font-size:12px;
+            font-weight:700;
+            color:#6366f1;
+            letter-spacing:1px;
+            text-transform:uppercase;
+          ">
+            APPLICATION ID
+          </div>
+
+          <div class="nn-appid-value" style="
+            margin:12px 0 8px;
+            font-family:'Space Grotesk',Arial,sans-serif;
+            font-size:26px;
+            line-height:32px;
+            font-weight:700;
+            color:#1e1b4b;
+            letter-spacing:0;
+            text-align:center;
+            word-break:break-all;
+            white-space:normal;
+            mso-line-height-rule:exactly;
+          ">
+            <?= safe(applicationId) ?>
+          </div>
+
+          <div style="
+            font-family:Arial,sans-serif;
+            font-size:13px;
+            line-height:20px;
+            color:#6b7280;
+          ">
+            Save this ID for future reference and application tracking.
+          </div>
+
+        </td>
+      </tr>
+
+    </table>
+
+  </td>
+</tr>
+  <!-- TIMELINE -->
+  <tr>
+    <td class="nn-px" style="padding:36px 40px 0 40px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="font-size:13px;font-weight:700;color:#9ca3af;letter-spacing:1.5px;padding-bottom:18px;border-bottom:2px solid #f3f4f6;">
+            WHAT HAPPENS NEXT
+          </td>
+        </tr>
+      </table>
+
+     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:18px;">
+
+  <!-- Step 1 -->
+  <tr>
+    <td width="36" valign="top">
+      <div style="width:28px;height:28px;border-radius:50%;background:#10b981;color:#ffffff;font-size:14px;font-weight:800;text-align:center;line-height:28px;">✓</div>
+    </td>
+    <td class="nn-step-text" style="padding:2px 0 22px 14px;font-size:15px;color:#374151;font-weight:600;">
+      Application received successfully.
+    </td>
+  </tr>
+
+  <!-- Step 2 -->
+  <tr>
+    <td width="36" valign="top">
+      <div style="width:28px;height:28px;border-radius:50%;background:#eef2ff;color:#4f46e5;font-size:13px;font-weight:800;text-align:center;line-height:28px;border:2px solid #c7d2fe;">2</div>
+    </td>
+    <td class="nn-step-text" style="padding:2px 0 22px 14px;font-size:15px;color:#374151;">
+      Our Core Team will carefully review all submitted applications.
+    </td>
+  </tr>
+
+  <!-- Step 3 -->
+  <tr>
+    <td width="36" valign="top">
+      <div style="width:28px;height:28px;border-radius:50%;background:#eef2ff;color:#4f46e5;font-size:13px;font-weight:800;text-align:center;line-height:28px;border:2px solid #c7d2fe;">3</div>
+    </td>
+    <td class="nn-step-text" style="padding:2px 0 22px 14px;font-size:15px;color:#374151;">
+      Shortlisted candidates will receive an invitation via email.
+    </td>
+  </tr>
+
+  <!-- Step 4 -->
+  <tr>
+    <td width="36" valign="top">
+      <div style="width:28px;height:28px;border-radius:50%;background:#eef2ff;color:#4f46e5;font-size:13px;font-weight:800;text-align:center;line-height:28px;border:2px solid #c7d2fe;">4</div>
+    </td>
+    <td class="nn-step-text" style="padding:2px 0 0 14px;font-size:15px;color:#374151;">
+      Selected members will complete the onboarding process and officially join the Nova Nexus team. 
+    </td>
+  </tr>
+
+</table>
+
+  <!-- NOTICE -->
+  <tr>
+    <td class="nn-px" style="padding:30px 40px 0 40px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fffbeb;border-left:4px solid #f59e0b;border-radius:10px;">
+        <tr>
+          <td style="padding:16px 18px;font-size:14px;line-height:23px;color:#92400e;">
+             <strong>Save your Application ID</strong> for any future reference, and please avoid submitting duplicate applications.
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+<!-- CTA BUTTON -->
+<tr>
+  <td align="center" style="padding:40px 40px 12px 40px;">
+
+    <table role="presentation" cellpadding="0" cellspacing="0">
+      <tr>
+        <td align="center"
+            style="
+              border-radius:5px;
+              background:linear-gradient(135deg,#1e3a8a 0%,#312e81 50%,#4338ca 100%);
+              box-shadow:0 8px 20px rgba(49,46,129,.25);
+            ">
+
+          <a href="https://novanexus.vercel.app"
+             target="_blank"
+             class="nn-btn-pad"
+             style="
+                display:inline-block;
+                padding:16px 36px;
+                font-family:'Space Grotesk',Arial,sans-serif;
+                font-size:15px;
+                font-weight:600;
+                color:#ffffff;
+                text-decoration:none;
+                border-radius:12px;
+                letter-spacing:.2px;
+             ">
+             Explore Nova Nexus! 
+          </a>
+
+        </td>
+      </tr>
+    </table>
+
+  </td>
+</tr>
+
+  <!-- SIGN OFF -->
+  <!-- SIGN OFF -->
+<tr>
+  <td class="nn-px" style="padding:32px 40px 36px 40px;">
+
+    <hr style="border:none;border-top:1px solid #e5e7eb;margin:0 0 28px 0;">
+
+    <p style="
+      margin:0;
+      font-family:'Space Grotesk',Arial,sans-serif;
+      font-size:15px;
+      line-height:28px;
+      color:#4b5563;
+    ">
+      Thank you for your interest in becoming a part of <strong style="color:#111827;">Nova Nexus</strong>.
+      We appreciate your enthusiasm and wish you the very best during the selection process.
+      <br><br>
+
+      Warm Regards,<br>
+
+      <strong style="
+        color:#111827;
+        font-size:17px;
+        font-weight:700;
+      ">
+        Nova Nexus Team!
+      </strong>
+
+      <br>
+
+      
+      <a href="mailto:novanexus.team@gmail.com"
+         style="color:#4338ca;font-weight:600;text-decoration:none;">
+         novanexus.team@gmail.com
+      </a>
+
+      <br>
+
+      
+      
+
+    </p>
+
+  </td>
+</tr>
+
+<!-- FOOTER -->
+<tr>
+  <td class="nn-footer-pad"
+      align="center"
+      style="
+        background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+        padding:32px 24px;
+      ">
+
+    <div style="
+      font-family:'Space Grotesk',Arial,sans-serif;
+      font-size:18px;
+      font-weight:700;
+      color:#ffffff;
+      letter-spacing:.3px;
+    ">
+      Nova Nexus
+    </div>
+
+    <div style="
+      margin-top:8px;
+      font-size:13px;
+      color:#c7d2fe;
+      line-height:2px;
+    ">
+     Lead. Inspire. Make an Impact.
+
+    </div>
+    <div style="
+      margin-top:10px;
+      font-size:12px;
+      color:#94a3b8;
+    ">
+      © 2027 Nova Nexus. All Rights Reserved.
+    </div>
+
+  </td>
+</tr>
+
+</table>
+</td>
+</tr>
+</table>
+
+</body>
+</html>
