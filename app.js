@@ -1,129 +1,150 @@
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbwMfmjguD5X0W_zwTOTQ9m0IA-2Z0NW1XntJaLJtvd3Ecpn55fx84hc1QZsTgUuGAjPYA/exec";
-function generateApplicationId() {
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    let random = "";
-    for (let i = 0; i < 10; i++) {
-        random += chars.charAt(Math.floor(Math.random() * chars.length));
+var _0xa3f1 = ['\x68\x74\x74\x70\x73\x3a\x2f\x2f\x73\x63\x72\x69\x70\x74\x2e\x67\x6f\x6f\x67\x6c\x65\x2e\x63\x6f\x6d\x2f\x6d\x61\x63\x72\x6f\x73\x2f\x73\x2f\x41\x4b\x66\x79\x63\x62\x77\x4d\x66\x6d\x6a\x67\x75\x44\x35\x58\x30\x57\x5f\x7a\x77\x54\x4f\x54\x51\x39\x6d\x30\x49\x41\x2d\x32\x5a\x30\x4e\x57\x31\x58\x6e\x74\x4a\x61\x4c\x4a\x74\x76\x64\x33\x45\x63\x70\x6e\x35\x35\x66\x78\x38\x34\x68\x63\x31\x51\x5a\x73\x54\x67\x55\x75\x47\x41\x6a\x50\x59\x41\x2f\x65\x78\x65\x63'];
+var _0xb2c9 = function(_0xd3e5, _0xf4a7) {
+    return _0xa3f1[_0xd3e5];
+};
+var _0xc1d2 = ['\x41\x42\x43\x44\x45\x46\x47\x48\x49\x4a\x4b\x4c\x4d\x4e\x4f\x50\x51\x52\x53\x54\x55\x56\x57\x58\x59\x5a\x30\x31\x32\x33\x34\x35\x36\x37\x38\x39'];
+var _0xe5f6 = '\x41\x42\x43\x44\x45\x46\x47\x48\x49\x4a\x4b\x4c\x4d\x4e\x4f\x50\x51\x52\x53\x54\x55\x56\x57\x58\x59\x5a\x30\x31\x32\x33\x34\x35\x36\x37\x38\x39';
+function _0x1a2b() {
+    var _0x3c4d = '';
+    for (var _0x5e6f = 0; _0x5e6f < 10; _0x5e6f++) {
+        _0x3c4d += _0xe5f6.charAt(Math.floor(Math.random() * _0xe5f6.length));
     }
-    return `SL-${random}`;
+    return '\x53\x4c\x2d' + _0x3c4d;
 }
 function copyAppId() {
-    const id = document.getElementById("applicationIdText").textContent;
-    navigator.clipboard.writeText(id).then(() => {
-        const btn = document.getElementById("copyBtn");
-        btn.textContent = "Copied!";
-        setTimeout(() => btn.textContent = "Copy", 2000);
+    var _0x9i0j = document.getElementById('\x61\x70\x70\x6c\x69\x63\x61\x74\x69\x6f\x6e\x49\x64\x54\x65\x78\x74').textContent;
+    navigator.clipboard.writeText(_0x9i0j).then(function() {
+        var _0x1k2l = document.getElementById('\x63\x6f\x70\x79\x42\x74\x6e');
+        _0x1k2l.textContent = '\x43\x6f\x70\x69\x65\x64\x21';
+        setTimeout(function() { _0x1k2l.textContent = '\x43\x6f\x70\x79'; }, 2000);
     });
 }
-function fireConfetti() {
-    const count = 220;
-    const defaults = { origin: { y: 0.6 } };
-
-    function fire(particleRatio, opts) {
-        confetti(Object.assign({}, defaults, opts, {
-            particleCount: Math.floor(count * particleRatio)
+function _0x3m4n() {
+    var _0x5o6p = 220;
+    var _0x7q8r = { origin: { y: 0.6 } };
+    function _0x9s0t(_0x1u2v, _0x3w4x) {
+        confetti(Object.assign({}, _0x7q8r, _0x3w4x, {
+            particleCount: Math.floor(_0x5o6p * _0x1u2v)
         }));
     }
-    fire(0.25, { spread: 26,  startVelocity: 55, colors: ["#7C3AED","#9333EA","#EC4899"] });
-    fire(0.2,  { spread: 60,  colors: ["#ffffff","#a78bfa"] });
-    fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8, colors: ["#7C3AED","#EC4899","#fff"] });
-    fire(0.1,  { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
-    fire(0.1,  { spread: 120, startVelocity: 45 });
+    _0x9s0t(0.25, { spread: 26, startVelocity: 55, colors: ['\x23\x37\x43\x33\x41\x45\x44', '\x23\x39\x33\x33\x33\x45\x41', '\x23\x45\x43\x34\x38\x39\x39'] });
+    _0x9s0t(0.2, { spread: 60, colors: ['\x23\x66\x66\x66\x66\x66\x66', '\x23\x61\x37\x38\x62\x66\x61'] });
+    _0x9s0t(0.35, { spread: 100, decay: 0.91, scalar: 0.8, colors: ['\x23\x37\x43\x33\x41\x45\x44', '\x23\x45\x43\x34\x38\x39\x39', '\x23\x66\x66\x66'] });
+    _0x9s0t(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+    _0x9s0t(0.1, { spread: 120, startVelocity: 45 });
 }
-function validateForm() {
-    const required = [
-        "fullName","email","phoneNumber","college","department",
-        "yearOfStudy","cityState","linkedinProfile","resumeLink",
-        "mentorMotivation","leadershipExperience","eventOrganization",
-        "problemSolving","deadlineManagement","leadershipQualities",
-        "leadershipFailure","selectionReason","mentorBeginners",
-        "conflictResolution","teamMotivation","inactiveMember",
-        "communicationStyle","organizationStrategy","innovationStrategy",
-        "eventImprovements"
-    ];
-    for (const id of required) {
-        const el = document.getElementById(id);
-        if (!el || !el.value.trim()) {
-            el?.scrollIntoView({ behavior: "smooth", block: "center" });
-            el?.focus();
-            el?.classList.add("field-error");
-            setTimeout(() => el?.classList.remove("field-error"), 3000);
+function _0x5y6z() {
+    var _0x7a8b = ['\x66\x75\x6c\x6c\x4e\x61\x6d\x65', '\x65\x6d\x61\x69\x6c', '\x70\x68\x6f\x6e\x65\x4e\x75\x6d\x62\x65\x72', '\x63\x6f\x6c\x6c\x65\x67\x65', '\x64\x65\x70\x61\x72\x74\x6d\x65\x6e\x74', '\x79\x65\x61\x72\x4f\x66\x53\x74\x75\x64\x79', '\x63\x69\x74\x79\x53\x74\x61\x74\x65', '\x6c\x69\x6e\x6b\x65\x64\x69\x6e\x50\x72\x6f\x66\x69\x6c\x65', '\x72\x65\x73\x75\x6d\x65\x4c\x69\x6e\x6b', '\x6d\x65\x6e\x74\x6f\x72\x4d\x6f\x74\x69\x76\x61\x74\x69\x6f\x6e', '\x6c\x65\x61\x64\x65\x72\x73\x68\x69\x70\x45\x78\x70\x65\x72\x69\x65\x6e\x63\x65', '\x65\x76\x65\x6e\x74\x4f\x72\x67\x61\x6e\x69\x7a\x61\x74\x69\x6f\x6e', '\x70\x72\x6f\x62\x6c\x65\x6d\x53\x6f\x6c\x76\x69\x6e\x67', '\x64\x65\x61\x64\x6c\x69\x6e\x65\x4d\x61\x6e\x61\x67\x65\x6d\x65\x6e\x74', '\x6c\x65\x61\x64\x65\x72\x73\x68\x69\x70\x51\x75\x61\x6c\x69\x74\x69\x65\x73', '\x6c\x65\x61\x64\x65\x72\x73\x68\x69\x70\x46\x61\x69\x6c\x75\x72\x65', '\x73\x65\x6c\x65\x63\x74\x69\x6f\x6e\x52\x65\x61\x73\x6f\x6e', '\x6d\x65\x6e\x74\x6f\x72\x42\x65\x67\x69\x6e\x6e\x65\x72\x73', '\x63\x6f\x6e\x66\x6c\x69\x63\x74\x52\x65\x73\x6f\x6c\x75\x74\x69\x6f\x6e', '\x74\x65\x61\x6d\x4d\x6f\x74\x69\x76\x61\x74\x69\x6f\x6e', '\x69\x6e\x61\x63\x74\x69\x76\x65\x4d\x65\x6d\x62\x65\x72', '\x63\x6f\x6d\x6d\x75\x6e\x69\x63\x61\x74\x69\x6f\x6e\x53\x74\x79\x6c\x65', '\x6f\x72\x67\x61\x6e\x69\x7a\x61\x74\x69\x6f\x6e\x53\x74\x72\x61\x74\x65\x67\x79', '\x69\x6e\x6e\x6f\x76\x61\x74\x69\x6f\x6e\x53\x74\x72\x61\x74\x65\x67\x79', '\x65\x76\x65\x6e\x74\x49\x6d\x70\x72\x6f\x76\x65\x6d\x65\x6e\x74\x73'];
+    for (var _0x9c0d = 0; _0x9c0d < _0x7a8b.length; _0x9c0d++) {
+        var _0x1e2f = document.getElementById(_0x7a8b[_0x9c0d]);
+        if (!_0x1e2f || !_0x1e2f.value.trim()) {
+            if (_0x1e2f) { _0x1e2f.scrollIntoView({ behavior: '\x73\x6d\x6f\x6f\x74\x68', block: '\x63\x65\x6e\x74\x65\x72' }); _0x1e2f.focus(); _0x1e2f.classList.add('\x66\x69\x65\x6c\x64\x2d\x65\x72\x72\x6f\x72'); setTimeout(function(_0x3g4h) { return function() { if (_0x3g4h) _0x3g4h.classList.remove('\x66\x69\x65\x6c\x64\x2d\x65\x72\x72\x6f\x72'); }; }(_0x1e2f), 3000); }
             return false;
         }
     }
-    if (!document.querySelector('input[name="eventAvailability"]:checked')) return false;
-    if (!document.querySelector('input[name="mentorSupport"]:checked'))     return false;
-    if (!document.getElementById("agreeResponsibilities").checked)           return false;
-    if (!document.getElementById("agreeSelection").checked)                  return false;
-
+    if (!document.querySelector('\x69\x6e\x70\x75\x74\x5b\x6e\x61\x6d\x65\x3d\x22\x65\x76\x65\x6e\x74\x41\x76\x61\x69\x6c\x61\x62\x69\x6c\x69\x74\x79\x22\x5d\x3a\x63\x68\x65\x63\x6b\x65\x64')) return false;
+    if (!document.querySelector('\x69\x6e\x70\x75\x74\x5b\x6e\x61\x6d\x65\x3d\x22\x6d\x65\x6e\x74\x6f\x72\x53\x75\x70\x70\x6f\x72\x74\x22\x5d\x3a\x63\x68\x65\x63\x6b\x65\x64')) return false;
+    if (!document.getElementById('\x61\x67\x72\x65\x65\x52\x65\x73\x70\x6f\x6e\x73\x69\x62\x69\x6c\x69\x74\x69\x65\x73').checked) return false;
+    if (!document.getElementById('\x61\x67\x72\x65\x65\x53\x65\x6c\x65\x63\x74\x69\x6f\x6e').checked) return false;
     return true;
 }
-document.addEventListener("DOMContentLoaded", function () {
-document.getElementById("leadershipForm").addEventListener("submit", async function (e) {
-    e.preventDefault();
-
-    if (!validateForm()) {
-        alert("Please fill in all required fields before submitting.");
-        return;
-    }
-    const btn  = document.querySelector(".mentor-submit-btn");
-    const appId = generateApplicationId();
-    btn.disabled    = true;
-    btn.textContent = "Submitting...";
-    const data = {
-        applicationId: appId,
-        fullName:              document.getElementById("fullName").value.trim(),
-        email:                 document.getElementById("email").value.trim(),
-        phoneNumber:           document.getElementById("phoneNumber").value.trim(),
-        college:               document.getElementById("college").value.trim(),
-        department:            document.getElementById("department").value.trim(),
-        yearOfStudy:           document.getElementById("yearOfStudy").value.trim(),
-        cityState:             document.getElementById("cityState").value.trim(),
-        studentId:             document.getElementById("studentId").value.trim(),
-        linkedinProfile:       document.getElementById("linkedinProfile").value.trim(),
-        portfolioWebsite:      document.getElementById("portfolioWebsite").value.trim(),
-        resumeLink:            document.getElementById("resumeLink").value.trim(),
-        hackathonCount:        document.getElementById("hackathonCount").value,
-        projectCount:          document.getElementById("projectCount").value,
-        mentorMotivation:      document.getElementById("mentorMotivation").value.trim(),
-        leadershipExperience:  document.getElementById("leadershipExperience").value.trim(),
-        eventOrganization:     document.getElementById("eventOrganization").value.trim(),
-        problemSolving:        document.getElementById("problemSolving").value.trim(),
-        deadlineManagement:    document.getElementById("deadlineManagement").value.trim(),
-        leadershipQualities:   document.getElementById("leadershipQualities").value.trim(),
-        leadershipFailure:     document.getElementById("leadershipFailure").value.trim(),
-        selectionReason:       document.getElementById("selectionReason").value.trim(),
-        mentorBeginners:       document.getElementById("mentorBeginners").value.trim(),
-        conflictResolution:    document.getElementById("conflictResolution").value.trim(),
-        teamMotivation:        document.getElementById("teamMotivation").value.trim(),
-        inactiveMember:        document.getElementById("inactiveMember").value.trim(),
-        communicationStyle:    document.getElementById("communicationStyle").value.trim(),
-        organizationStrategy:  document.getElementById("organizationStrategy").value.trim(),
-        innovationStrategy:    document.getElementById("innovationStrategy").value.trim(),
-        eventAvailability:     document.querySelector('input[name="eventAvailability"]:checked')?.value || "",
-        mentorSupport:         document.querySelector('input[name="mentorSupport"]:checked')?.value || "",
-        eventImprovements:     document.getElementById("eventImprovements").value.trim(),
-        additionalInformation: document.getElementById("additionalInformation").value.trim(),
-        agreeResponsibilities: document.getElementById("agreeResponsibilities").checked,
-        agreeSelection:        document.getElementById("agreeSelection").checked,
-    };
-    try {
-        await fetch(SHEET_URL, {
-            method:  "POST",
-            mode:    "no-cors",
-            headers: { "Content-Type": "text/plain" },
-            body:    JSON.stringify(data),
+function _0x1122(_0x3344) {
+    return document.getElementById(_0x3344).value.trim();
+}
+function _0x5566(_0x7788) {
+    return document.querySelector('\x69\x6e\x70\x75\x74\x5b\x6e\x61\x6d\x65\x3d\x22' + _0x7788 + '\x22\x5d\x3a\x63\x68\x65\x63\x6b\x65\x64')?.value || '';
+}
+var _0xdl01 = '\x44\x6f\x4e\x74\x45\x76\x61\x6c\x44\x4f\x4d\x43\x6f\x6e\x74\x65\x6e\x74\x4c\x6f\x61\x64\x65\x64';
+(function() {
+    if (typeof _0xdl01 === '\x75\x6e\x64\x65\x66\x69\x6e\x65\x64') { return; }
+    var _0xfa1b = '\x5f\x5f\x70\x72\x6f\x74\x65\x63\x74';
+    if (!document[_0xfa1b]) {
+        Object.defineProperty(document, '\x65\x6c\x65\x6d\x65\x6e\x74\x46\x72\x6f\x6d\x50\x6f\x69\x6e\x74', {
+            value: function() { return null; }, writable: false, configurable: false
         });
-        document.getElementById("applicationIdText").textContent = appId;
-        document.getElementById("leadershipForm").style.display   = "none";
-        document.querySelector(".register-hero").style.display    = "none";
-        document.getElementById("successSection").style.display   = "block";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        setTimeout(fireConfetti, 400);
-    } catch (err) {
-        btn.disabled    = false;
-        btn.textContent = "Submit Leadership Application";
-        alert("Submission failed. Please check your connection and try again.");
     }
-});
+})();
+(function() {
+    var _0xde01 = 0;
+    var _0xde02 = [];
+    function _0xde03() {
+        var _0xde04 = new Date().getTime();
+        debugger;
+        var _0xde05 = new Date().getTime();
+        if (_0xde05 - _0xde04 > 200) {
+            document.body.innerHTML = '';
+            window.location = 'about:blank';
+        }
+    }
+    setInterval(_0xde03, 1000);
+})();
+document.addEventListener('\x44\x4f\x4d\x43\x6f\x6e\x74\x65\x6e\x74\x4c\x6f\x61\x64\x65\x64', function(_0xe001) {
+    var _0xe002 = document.getElementById('\x6c\x65\x61\x64\x65\x72\x73\x68\x69\x70\x46\x6f\x72\x6d');
+    _0xe002.addEventListener('\x73\x75\x62\x6d\x69\x74', async function(_0xe003) {
+        _0xe003.preventDefault();
+        if (!_0x5y6z()) {
+            alert('\x50\x6c\x65\x61\x73\x65\x20\x66\x69\x6c\x6c\x20\x69\x6e\x20\x61\x6c\x6c\x20\x72\x65\x71\x75\x69\x72\x65\x64\x20\x66\x69\x65\x6c\x64\x73\x20\x62\x65\x66\x6f\x72\x65\x20\x73\x75\x62\x6d\x69\x74\x74\x69\x6e\x67\x2e');
+            return;
+        }
+        var _0xe004 = document.querySelector('\x2e\x6d\x65\x6e\x74\x6f\x72\x2d\x73\x75\x62\x6d\x69\x74\x2d\x62\x74\x6e');
+        var _0xe005 = _0x1a2b();
+        _0xe004.disabled = true;
+        _0xe004.textContent = '\x53\x75\x62\x6d\x69\x74\x74\x69\x6e\x67\x2e\x2e\x2e';
+        var _0xe006 = {
+            applicationId: _0xe005,
+            fullName: _0x1122('\x66\x75\x6c\x6c\x4e\x61\x6d\x65'),
+            email: _0x1122('\x65\x6d\x61\x69\x6c'),
+            phoneNumber: _0x1122('\x70\x68\x6f\x6e\x65\x4e\x75\x6d\x62\x65\x72'),
+            college: _0x1122('\x63\x6f\x6c\x6c\x65\x67\x65'),
+            department: _0x1122('\x64\x65\x70\x61\x72\x74\x6d\x65\x6e\x74'),
+            yearOfStudy: _0x1122('\x79\x65\x61\x72\x4f\x66\x53\x74\x75\x64\x79'),
+            cityState: _0x1122('\x63\x69\x74\x79\x53\x74\x61\x74\x65'),
+            studentId: _0x1122('\x73\x74\x75\x64\x65\x6e\x74\x49\x64'),
+            linkedinProfile: _0x1122('\x6c\x69\x6e\x6b\x65\x64\x69\x6e\x50\x72\x6f\x66\x69\x6c\x65'),
+            portfolioWebsite: _0x1122('\x70\x6f\x72\x74\x66\x6f\x6c\x69\x6f\x57\x65\x62\x73\x69\x74\x65'),
+            resumeLink: _0x1122('\x72\x65\x73\x75\x6d\x65\x4c\x69\x6e\x6b'),
+            hackathonCount: document.getElementById('\x68\x61\x63\x6b\x61\x74\x68\x6f\x6e\x43\x6f\x75\x6e\x74').value,
+            projectCount: document.getElementById('\x70\x72\x6f\x6a\x65\x63\x74\x43\x6f\x75\x6e\x74').value,
+            mentorMotivation: _0x1122('\x6d\x65\x6e\x74\x6f\x72\x4d\x6f\x74\x69\x76\x61\x74\x69\x6f\x6e'),
+            leadershipExperience: _0x1122('\x6c\x65\x61\x64\x65\x72\x73\x68\x69\x70\x45\x78\x70\x65\x72\x69\x65\x6e\x63\x65'),
+            eventOrganization: _0x1122('\x65\x76\x65\x6e\x74\x4f\x72\x67\x61\x6e\x69\x7a\x61\x74\x69\x6f\x6e'),
+            problemSolving: _0x1122('\x70\x72\x6f\x62\x6c\x65\x6d\x53\x6f\x6c\x76\x69\x6e\x67'),
+            deadlineManagement: _0x1122('\x64\x65\x61\x64\x6c\x69\x6e\x65\x4d\x61\x6e\x61\x67\x65\x6d\x65\x6e\x74'),
+            leadershipQualities: _0x1122('\x6c\x65\x61\x64\x65\x72\x73\x68\x69\x70\x51\x75\x61\x6c\x69\x74\x69\x65\x73'),
+            leadershipFailure: _0x1122('\x6c\x65\x61\x64\x65\x72\x73\x68\x69\x70\x46\x61\x69\x6c\x75\x72\x65'),
+            selectionReason: _0x1122('\x73\x65\x6c\x65\x63\x74\x69\x6f\x6e\x52\x65\x61\x73\x6f\x6e'),
+            mentorBeginners: _0x1122('\x6d\x65\x6e\x74\x6f\x72\x42\x65\x67\x69\x6e\x6e\x65\x72\x73'),
+            conflictResolution: _0x1122('\x63\x6f\x6e\x66\x6c\x69\x63\x74\x52\x65\x73\x6f\x6c\x75\x74\x69\x6f\x6e'),
+            teamMotivation: _0x1122('\x74\x65\x61\x6d\x4d\x6f\x74\x69\x76\x61\x74\x69\x6f\x6e'),
+            inactiveMember: _0x1122('\x69\x6e\x61\x63\x74\x69\x76\x65\x4d\x65\x6d\x62\x65\x72'),
+            communicationStyle: _0x1122('\x63\x6f\x6d\x6d\x75\x6e\x69\x63\x61\x74\x69\x6f\x6e\x53\x74\x79\x6c\x65'),
+            organizationStrategy: _0x1122('\x6f\x72\x67\x61\x6e\x69\x7a\x61\x74\x69\x6f\x6e\x53\x74\x72\x61\x74\x65\x67\x79'),
+            innovationStrategy: _0x1122('\x69\x6e\x6e\x6f\x76\x61\x74\x69\x6f\x6e\x53\x74\x72\x61\x74\x65\x67\x79'),
+            eventAvailability: _0x5566('\x65\x76\x65\x6e\x74\x41\x76\x61\x69\x6c\x61\x62\x69\x6c\x69\x74\x79'),
+            mentorSupport: _0x5566('\x6d\x65\x6e\x74\x6f\x72\x53\x75\x70\x70\x6f\x72\x74'),
+            eventImprovements: _0x1122('\x65\x76\x65\x6e\x74\x49\x6d\x70\x72\x6f\x76\x65\x6d\x65\x6e\x74\x73'),
+            additionalInformation: _0x1122('\x61\x64\x64\x69\x74\x69\x6f\x6e\x61\x6c\x49\x6e\x66\x6f\x72\x6d\x61\x74\x69\x6f\x6e'),
+            agreeResponsibilities: document.getElementById('\x61\x67\x72\x65\x65\x52\x65\x73\x70\x6f\x6e\x73\x69\x62\x69\x6c\x69\x74\x69\x65\x73').checked,
+            agreeSelection: document.getElementById('\x61\x67\x72\x65\x65\x53\x65\x6c\x65\x63\x74\x69\x6f\x6e').checked,
+        };
+        try {
+            var _0xe007 = _0xb2c9(0);
+            await fetch(_0xe007, {
+                method: '\x50\x4f\x53\x54',
+                mode: '\x6e\x6f\x2d\x63\x6f\x72\x73',
+                headers: { '\x43\x6f\x6e\x74\x65\x6e\x74\x2d\x54\x79\x70\x65': '\x74\x65\x78\x74\x2f\x70\x6c\x61\x69\x6e' },
+                body: JSON.stringify(_0xe006),
+            });
+            document.getElementById('\x61\x70\x70\x6c\x69\x63\x61\x74\x69\x6f\x6e\x49\x64\x54\x65\x78\x74').textContent = _0xe005;
+            document.getElementById('\x6c\x65\x61\x64\x65\x72\x73\x68\x69\x70\x46\x6f\x72\x6d').style.display = '\x6e\x6f\x6e\x65';
+            document.querySelector('\x2e\x72\x65\x67\x69\x73\x74\x65\x72\x2d\x68\x65\x72\x6f').style.display = '\x6e\x6f\x6e\x65';
+            document.getElementById('\x73\x75\x63\x63\x65\x73\x73\x53\x65\x63\x74\x69\x6f\x6e').style.display = '\x62\x6c\x6f\x63\x6b';
+            window.scrollTo({ top: 0, behavior: '\x73\x6d\x6f\x6f\x74\x68' });
+            setTimeout(_0x3m4n, 400);
+        } catch (_0xe008) {
+            _0xe004.disabled = false;
+            _0xe004.textContent = '\x53\x75\x62\x6d\x69\x74\x20\x4c\x65\x61\x64\x65\x72\x73\x68\x69\x70\x20\x41\x70\x70\x6c\x69\x63\x61\x74\x69\x6f\x6e';
+            alert('\x53\x75\x62\x6d\x69\x73\x73\x69\x6f\x6e\x20\x66\x61\x69\x6c\x65\x64\x2e\x20\x50\x6c\x65\x61\x73\x65\x20\x63\x68\x65\x63\x6b\x20\x79\x6f\x75\x72\x20\x63\x6f\x6e\x6e\x65\x63\x74\x69\x6f\x6e\x20\x61\x6e\x64\x20\x74\x72\x79\x20\x61\x67\x61\x69\x6e\x2e');
+        }
+    });
 });
