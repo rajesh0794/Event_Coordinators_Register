@@ -1,6 +1,9 @@
 {
     "version": 2,
     "public": true,
+    "outputDirectory": "api",
+    "cleanUrls": true,
+    "trailingSlash": false,
     "rewrites": [
         {
             "source": "/((?!api/).*)",
@@ -40,6 +43,12 @@
                     "value": "no-store, no-cache, must-revalidate"
                 }
             ]
+        }
+    ],
+    "routes": [
+        {
+            "src": "/(.*)",
+            "dest": "/api/index.js"
         }
     ]
 }
