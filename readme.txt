@@ -2,6 +2,7 @@
   NOVA NEXUS 2027 — STUDENT LEADERSHIP APPLICATION
   README
 ================================================================================
+
 PROJECT OVERVIEW
 ----------------
 Eventlead is a standalone Student Leadership Application form for Nova Nexus 2027.
