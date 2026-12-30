@@ -46,11 +46,15 @@ module.exports = async (req, res) => {
         }
 
         // Forward to Google Sheets
-        await fetch(SHEET_URL, {
+        const sheetResponse = await fetch(SHEET_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain' },
             body: JSON.stringify(data),
         });
+
+        if (!sheetResponse.ok) {
+            return sendJSON(res, 502, { error: 'Could not submit application. Please try again.' });
+        }
 
         return sendJSON(res, 200, {
             success: true,
