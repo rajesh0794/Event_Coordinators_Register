@@ -8,6 +8,8 @@ Install Node.js 18 or newer, then run `npm start` and open http://localhost:3000
 
 Set `GOOGLE_SHEET_URL` to your Apps Script web-app URL in the server environment. For local PowerShell, run `$env:GOOGLE_SHEET_URL = 'your Apps Script URL'` before `npm start`. Configure the same variable in Vercel for each deployment environment; redeploy after updating it. The API returns an error when it is missing. Test with a sheet you control.
 
+Keep credentials out of source files. Local `.env` files are ignored by Git and excluded from deployment; the local server reads environment variables from the shell, not from `.env` files automatically. Environment variables do not hide values already committed to Git history. Replace an exposed endpoint or credential.
+
 ## Project structure
 
 - `public/` — the HTML page, styles, browser JavaScript and favicon shared by local and Vercel deployments.

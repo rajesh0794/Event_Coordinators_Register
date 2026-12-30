@@ -28,6 +28,9 @@ http.createServer(async (req, res) => {
     let decoded;
     try { decoded = decodeURIComponent(pathname); } catch { res.writeHead(400); res.end(); return; }
     const relative = decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, '');
+    if (relative.split(/[\\/]/).some(part => part.startsWith('.'))) {
+        res.writeHead(404); res.end('Not Found'); return;
+    }
     const target = path.resolve(publicDir, relative);
     if (!target.startsWith(publicDir + path.sep)) { res.writeHead(404); res.end(); return; }
     fs.readFile(target, (error, data) => {

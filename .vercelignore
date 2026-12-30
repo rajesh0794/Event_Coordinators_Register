@@ -1,5 +1,11 @@
 node_modules/
 .git/
+.env
+.env.*
+.vercel/
+serviceAccountKey.json
+*.pem
+*.key
 server.js
 readme.txt
 email.html.txt
