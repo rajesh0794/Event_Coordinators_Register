@@ -3,7 +3,6 @@
  * Vercel Serverless Function
  */
 
-const SHEET_URL = process.env.GOOGLE_SHEET_URL || 'https://script.google.com/macros/s/AKfycbwMfmjguD5X0W_zwTOTQ9m0IA-2Z0NW1XntJaLJtvd3Ecpn55fx84hc1QZsTgUuGAjPYA/exec';
 
 function sendJSON(res, statusCode, data) {
     res.statusCode = statusCode;
@@ -45,8 +44,14 @@ module.exports = async (req, res) => {
             }
         }
 
+        const sheetUrl = process.env.GOOGLE_SHEET_URL;
+        if (!sheetUrl) {
+            console.error('GOOGLE_SHEET_URL is not configured');
+            return sendJSON(res, 503, { error: 'Submission service is not configured.' });
+        }
+
         // Forward to Google Sheets
-        const sheetResponse = await fetch(SHEET_URL, {
+        const sheetResponse = await fetch(sheetUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain' },
             body: JSON.stringify(data),
@@ -62,7 +67,7 @@ module.exports = async (req, res) => {
         });
 
     } catch (error) {
-        console.error('Submission error:', error.message);
+        console.error('Submission request failed');
         return sendJSON(res, 500, {
             error: 'Submission failed. Please try again.',
         });

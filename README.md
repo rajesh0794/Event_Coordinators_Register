@@ -6,7 +6,7 @@ Eventlead is a Nova Nexus student leadership application form. It sends applicat
 
 Install Node.js 18 or newer, then run `npm start` and open http://localhost:3000. Stop the server with Ctrl+C. The form needs the server to submit; opening the HTML file directly does not provide the API.
 
-Set `GOOGLE_SHEET_URL` to your Apps Script web-app URL to use your own sheet. If unset, the API uses its existing configured endpoint. Set the same variable in Vercel for deployment and test with a sheet you control.
+Set `GOOGLE_SHEET_URL` to your Apps Script web-app URL in the server environment. For local PowerShell, run `$env:GOOGLE_SHEET_URL = 'your Apps Script URL'` before `npm start`. Configure the same variable in Vercel for each deployment environment; redeploy after updating it. The API returns an error when it is missing. Test with a sheet you control.
 
 ## Project structure
 
