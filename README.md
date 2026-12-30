@@ -1,26 +1,19 @@
 # Eventlead
 
-Eventlead is the Nova Nexus student leadership application form. Applicants enter their details and experience, then receive an application ID after submitting. The server forwards submissions to a Google Apps Script endpoint for Google Sheets.
+Eventlead is a Nova Nexus student leadership application form. It sends applications to a Google Apps Script endpoint, which can add them to Google Sheets.
 
 ## Run locally
 
-Install Node.js 18 or newer, then run:
+Install Node.js 18 or newer, then run `npm start` and open http://localhost:3000. Stop the server with Ctrl+C. The form needs the server to submit; opening the HTML file directly does not provide the API.
 
-```powershell
-cd "C:\Crf\Nexus 27\Eventlead"
-node server.js
-```
+Set `GOOGLE_SHEET_URL` to your Apps Script web-app URL to use your own sheet. If unset, the API uses its existing configured endpoint. Set the same variable in Vercel for deployment and test with a sheet you control.
 
-Open http://localhost:3000. The form uses `/api/submit`, so opening `index.html` directly will not submit applications. Stop the server with Ctrl+C.
+## Project structure
 
-Set `GOOGLE_SHEET_URL` to your deployed Apps Script web-app URL to use your own sheet. If it is not set, the API uses the endpoint currently configured in `api/submit.js`. On Vercel, set the environment variable in the project settings. Test with a sheet you control before collecting real applications.
+- `public/` — the HTML page, styles, browser JavaScript and favicon shared by local and Vercel deployments.
+- `api/submit.js` — validates basic fields and forwards applications to Apps Script.
+- `server.js` — local server for the page and submission API.
+- `docs/email.html.txt` — email template.
+- `vercel.json` — deployment headers; Vercel serves `public/` and the API.
 
-## Files
-
-- `index.html`, `style.css`, `app.js` — local application form and its behavior.
-- `server.js` — local HTTP server and API routing.
-- `api/submit.js` — validates basic fields and forwards applications to the sheet endpoint.
-- `api/index.js` — the inline page served by the Vercel deployment.
-- `vercel.json` — Vercel routing and headers.
-
-The Vercel page and local page are maintained separately; changes to one do not automatically update the other. A successful HTTP response from Apps Script does not by itself prove that a row was saved; check the sheet and the Apps Script response when testing. Application IDs are generated in the browser and are not checked for uniqueness.
+A successful HTTP response from Apps Script does not by itself prove that a row was saved; check the sheet when testing. Application IDs are generated in the browser and are not checked for uniqueness.
